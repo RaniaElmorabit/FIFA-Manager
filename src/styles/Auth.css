@@ -1,0 +1,101 @@
+/* Connexion / inscription : fond de terrain, carte blanche au centre */
+.auth-wrapper {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  overflow: hidden;
+  background: repeating-linear-gradient(90deg, var(--green-700) 0, var(--green-700) 90px, var(--green-600) 90px, var(--green-600) 180px);
+}
+
+.auth-wrapper::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 560px;
+  height: 560px;
+  max-width: 120vw;
+  max-height: 120vw;
+  transform: translate(-50%, -50%);
+  border: 5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 50%;
+}
+
+.auth-wrapper::after {
+  content: '';
+  position: absolute;
+  inset: 18px;
+  border: 5px solid rgba(255, 255, 255, 0.45);
+  border-radius: 8px;
+  pointer-events: none;
+}
+
+.auth-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 430px;
+  background-color: #ffffff;
+  border-top: 8px solid var(--gold);
+  border-radius: 18px;
+  padding: 34px;
+  box-shadow: 0 20px 40px rgba(10, 58, 31, 0.35);
+}
+
+.auth-title {
+  text-align: center;
+  font-size: 2.4rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--green-900);
+  margin-bottom: 4px;
+}
+
+.auth-title::before {
+  content: '\26BD';
+  display: block;
+  font-size: 2rem;
+  margin-bottom: 4px;
+}
+
+.auth-subtitle {
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+  margin-bottom: 24px;
+}
+
+.error-msg {
+  background-color: #fef2f2;
+  color: #b91c1c;
+  border-left: 5px solid #dc2626;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.auth-switch {
+  margin-top: 20px;
+  text-align: center;
+  font-size: 0.88rem;
+}
+
+.auth-switch a {
+  color: var(--green-700);
+  font-weight: 600;
+}
+
+.auth-switch a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 480px) {
+  .auth-wrapper::before {
+    display: none;
+  }
+}
