@@ -39,6 +39,13 @@ export default function matchReducer(state = initialState, action) {
         ...state,
         items: state.items.filter((match) => match.id !== action.payload),
       };
+      case "EDIT_MATCH":
+      return {
+        ...state,
+        items: state.items.map((m) =>
+          m.id === action.payload.id ? action.payload : m
+        ),
+      };
     default:
       return state;
   }
