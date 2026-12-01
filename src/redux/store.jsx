@@ -1,11 +1,9 @@
-import { createStore, applyMiddleware } from 'redux';
-import {thunk} from 'redux-thunk';
-import rootReducer from './reducers';
-import loggerMiddleware from './middlewares/loggerMiddleware';
+import { createStore, applyMiddleware } from "redux";
+import { thunk } from "redux-thunk";
+import rootReducer from "./reducers/rootReducer";
+import loggerMiddleWare from "../middleware/loggerMiddleWare";
 
-const store = createStore(
+export const store = createStore(
   rootReducer,
-  applyMiddleware(thunk, loggerMiddleware)
+  applyMiddleware(thunk, loggerMiddleWare)
 );
-
-export default store;

@@ -1,40 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Poppins:wght@400;500;600&display=swap');
-
-:root {
-  --green-900: #0a3a1f;
-  --green-700: #15803d;
-  --green-600: #16a34a;
-  --green-200: #bbf7d0;
-  --green-100: #dcfce7;
-  --green-50: #f0fdf4;
-  --gold: #facc15;
-  --gold-dark: #ca8a04;
-  --ink: #10281a;
-  --muted: #5b7064;
-  --line: #d1ead8;
-  --font-title: 'Barlow Condensed', 'Arial Narrow', sans-serif;
-  --font-body: 'Poppins', 'Segoe UI', Tahoma, sans-serif;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
 body {
-  font-family: var(--font-body);
-  background-color: var(--green-50);
-  background-image: repeating-linear-gradient(90deg, rgba(22, 163, 74, 0.05) 0, rgba(22, 163, 74, 0.05) 80px, transparent 80px, transparent 160px);
-  color: var(--ink);
-  line-height: 1.5;
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-h1, h2, h3 {
-  font-family: var(--font-title);
-}
-
-a {
-  text-decoration: none;
-  color: inherit;
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
 }

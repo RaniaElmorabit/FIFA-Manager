@@ -1,33 +1,20 @@
-import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { useSelector } from 'react-redux';
-import '../styles/Navbar.css';
+import { Link } from "react-router-dom";
 
-function Navbar() {
-  const location = useLocation();
-  const user = useSelector(state => state.auth.user);
-
-  if (location.pathname === '/login' || location.pathname === '/register') {
-    return null;
-  }
-
+export default function Navbar() {
   return (
-    <nav className="navbar">
-      <div className="navbar-left">
-        <Link to="/" className="navbar-brand">FIFA Manager</Link>
-        <Link to="/about" className="nav-link">À propos</Link>
-        <Link to="/leagues" className="nav-link">Championnats</Link>
-        <Link to="/clubs" className="nav-link">Clubs</Link>
-        <Link to="/matchs" className="nav-link">Matchs</Link>
-        <Link to="/players" className="nav-link">Joueurs</Link>
+    <nav style={{ display: "flex", justifyContent: "space-between", padding: "12px 24px" }}>
+      <div style={{ display: "flex", gap: "16px" }}>
+        <Link to="/">FIFA Manager</Link>
+        <Link to="/about">À propos</Link>
+        <Link to="/leagues">Championnats</Link>
+        <Link to="/clubs">Clubs</Link>
+        <Link to="/matchs">Matchs</Link>
+        <Link to="/players">Joueurs</Link>
       </div>
 
-      <div className="navbar-right">
-        {user && <span className="user-badge">{user.prenom} {user.nom}</span>}
-        <Link to="/logout" className="logout-btn">Déconnexion</Link>
+      <div>
+        <Link to="/logout">Déconnexion</Link>
       </div>
     </nav>
   );
 }
-
-export default Navbar;

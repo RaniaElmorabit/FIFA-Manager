@@ -1,13 +1,17 @@
-export const loginSuccess = user => ({
-  type: "LOGIN_SUCCESS",
-  payload: user
+export const REGISTER = "REGISTER";
+export const LOGIN = "LOGIN";
+export const LOGOUT = "LOGOUT";
+
+export const registerUser = (newUser) => ({
+  type: REGISTER,
+  payload: newUser,
+});
+
+export const loginUser = (user) => ({
+  type: LOGIN,
+  payload: user,
 });
 
 export const logoutUser = () => ({
-  type: "LOGOUT"
-});
-
-export const registerUser = newUser => ({
-  type: "REGISTER_USER",
-  payload: newUser
+  type: LOGOUT,
 });

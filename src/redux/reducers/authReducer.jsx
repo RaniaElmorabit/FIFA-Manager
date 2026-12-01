@@ -1,37 +1,31 @@
+import { REGISTER, LOGIN, LOGOUT } from "../actions/authActions";
+
 const initialState = {
   isAuthenticated: false,
   user: null,
-  users: [
-    {
-      nom: "Rania",
-      prenom: "Elmorabit",
-      username: "rania",
-      email: "rania@fifa.com",
-      password: "123"
-    }
-  ]
+  users: [],
 };
 
 export default function authReducer(state = initialState, action) {
   switch (action.type) {
-    case "LOGIN_SUCCESS":
+    case REGISTER:
+      return {
+        ...state,
+        users: [...state.users, action.payload],
+      };
+
+    case LOGIN:
       return {
         ...state,
         isAuthenticated: true,
-        user: action.payload
+        user: action.payload,
       };
 
-    case "LOGOUT":
+    case LOGOUT:
       return {
         ...state,
         isAuthenticated: false,
-        user: null
-      };
-
-    case "REGISTER_USER":
-      return {
-        ...state,
-        users: [...state.users, action.payload]
+        user: null,
       };
 
     default:
